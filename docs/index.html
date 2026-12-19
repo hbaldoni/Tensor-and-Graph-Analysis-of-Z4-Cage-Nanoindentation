@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Supplementary molecular animations of nanoindentation of the Z4-Cage nanostructure (PDB 9O5Q) along three symmetry directions.">
+<title>Z4-Cage Nanoindentation | MACI 2027</title>
+<style>
+:root{color-scheme:light;--ink:#20384b;--muted:#536879;--accent:#176c86;--line:#d8e4e9;--bg:#f2f6f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:780px;margin:auto;padding:28px 16px 40px}
+header{padding:4px 4px 20px;border-bottom:1px solid var(--line)}
+.context{font-size:.86rem;color:var(--accent);font-weight:650;letter-spacing:.035em;margin:0 0 6px}
+h1{font-size:clamp(1.6rem,5vw,2.25rem);line-height:1.14;letter-spacing:-.025em;margin:0 0 10px}
+p{margin:0}.intro{color:var(--muted);font-size:.95rem;max-width:65ch}
+.controls{margin:18px 0;display:grid;gap:12px}
+fieldset{min-width:0;border:0;padding:0;margin:0}legend{font-size:.86rem;font-weight:650;margin:0 0 5px}
+.choices{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.styles{grid-template-columns:repeat(2,minmax(0,1fr))}
+button{font:inherit;font-weight:620;min-height:44px;padding:9px 6px;background:white;border:1px solid #b4c6d0;border-radius:7px;color:var(--ink);cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:white}
+button:focus-visible,a:focus-visible{outline:3px solid #d18d33;outline-offset:3px}
+.viewer{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.viewer img{width:100%;height:auto;aspect-ratio:1/1;display:block;object-fit:contain;background:white}
+.caption{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
+#caption{font-weight:650}a{color:var(--accent);text-underline-offset:3px}
+#message{padding:12px 14px;color:#873d27;font-size:.93rem}
+.facts{margin-top:20px;border-top:1px solid var(--line);padding:16px 4px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+.facts p{font-size:.85rem;color:var(--muted)}.facts strong{display:block;color:var(--ink);font-size:.95rem}
+footer{margin-top:18px;font-size:.86rem;color:var(--muted);padding:0 4px}
+@media(min-width:600px){main{padding-top:42px}.controls{grid-template-columns:1fr 1.4fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="context">MACI 2027 · Supplementary animations</p>
+<h1>Symmetry-dependent Z4-Cage nanoindentation</h1>
+<p class="intro">Molecular trajectories of the octahedral protein cage (PDB 9O5Q). Select an initial symmetry direction and molecular representation to compare the observed deformation.</p>
+</header>
+<section class="controls" aria-label="Animation controls">
+<fieldset><legend>Compression axis</legend><div class="choices" id="axes">
+<button type="button" data-axis="C2" aria-pressed="true">C2</button>
+<button type="button" data-axis="C3" aria-pressed="false">C3</button>
+<button type="button" data-axis="C4" aria-pressed="false">C4</button>
+</div></fieldset>
+<fieldset><legend>Molecular representation</legend><div class="choices styles" id="styles">
+<button type="button" data-style="backbone" aria-pressed="true">Backbone</button>
+<button type="button" data-style="ball" aria-pressed="false">Ball-and-stick</button>
+</div></fieldset>
+</section>
+<figure class="viewer" style="margin:0">
+<img id="animation" src="9O5Q_C2_R03_XZ_RasMol_BACKBONE.gif" width="1200" height="1200" alt="C2 loading trajectory, C-alpha backbone representation, spherical tip and mica substrate">
+<p id="message" role="status" hidden></p>
+<figcaption class="caption">
+<span id="caption" aria-live="polite">C2 · Cα backbone</span>
+<a id="gif-link" href="9O5Q_C2_R03_XZ_RasMol_BACKBONE.gif" target="_blank" rel="noopener">Open GIF</a>
+</figcaption>
+</figure>
+<section class="facts" aria-label="Simulation conditions">
+<p><strong>24 subunits</strong>6,816 Cα beads</p>
+<p><strong>12 nm radius</strong>Spherical indenter</p>
+<p><strong>X–Z projection</strong>Loading along −Z</p>
+<p><strong>Trajectory R03</strong>375 million simulation steps</p>
+</section>
+<footer>Animations use recorded trajectory frames without structural interpolation. <a href="https://github.com/hbaldoni/Tensor-and-Graph-Analysis-of-Z4-Cage-Nanoindentation">Project repository</a></footer>
+<noscript><p>JavaScript is disabled. Open a trajectory directly: <a href="9O5Q_C2_R03_XZ_RasMol.gif">C2</a>, <a href="9O5Q_C3_R03_XZ_RasMol.gif">C3</a>, <a href="9O5Q_C4_R03_XZ_RasMol.gif">C4</a>.</p></noscript>
+</main>
+<script>
+'use strict';
+(() => {
+  let axis = 'C2', style = 'backbone';
+  const image = document.getElementById('animation');
+  const caption = document.getElementById('caption');
+  const link = document.getElementById('gif-link');
+  const message = document.getElementById('message');
+  function error() {
+    message.hidden = false;
+    message.textContent = 'Animation unavailable. Check the connection or open the GIF directly.';
+  }
+  image.addEventListener('load', () => { message.hidden = true; });
+  image.addEventListener('error', error);
+  if (image.complete && image.naturalWidth === 0) error();
+  function choose() {
+    const suffix = style === 'backbone' ? '_BACKBONE' : '';
+    const filename = '9O5Q_' + axis + '_R03_XZ_RasMol' + suffix + '.gif';
+    const description = style === 'backbone' ? 'Cα backbone' : 'Ball-and-stick';
+    document.querySelectorAll('[data-axis]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.axis === axis)));
+    document.querySelectorAll('[data-style]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.style === style)));
+    message.hidden = true;
+    caption.textContent = axis + ' · ' + description;
+    image.alt = axis + ' loading trajectory, ' + description + ', spherical tip and mica substrate';
+    link.href = filename;
+    if (image.getAttribute('src') !== filename) image.src = filename;
+  }
+  document.querySelectorAll('[data-axis]').forEach(b => b.addEventListener('click', () => { axis = b.dataset.axis; choose(); }));
+  document.querySelectorAll('[data-style]').forEach(b => b.addEventListener('click', () => { style = b.dataset.style; choose(); }));
+})();
+</script>
+</body>
+</html>
